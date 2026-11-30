@@ -12,6 +12,20 @@
 					"peso": 0,
 					"tensao": 0,
 					"destino": "n2"
+				},
+				{
+					"texto": "Que bom estar aqui! Do que vocês precisam?",
+					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n2"
+				},
+				{
+					"texto": "Primeira Mostra de Cultura? Me contem mais.",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n2"
 				}
 			]
 		},
@@ -25,6 +39,20 @@
 					"peso": 0,
 					"tensao": 0,
 					"destino": "n3"
+				},
+				{
+					"texto": "Com tanta gente querendo aparecer, ninguém pode ficar de fora sem ser ouvido.",
+					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n3"
+				},
+				{
+					"texto": "Quanto espaço vocês têm, exatamente?",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n3"
 				}
 			]
 		},
@@ -34,6 +62,20 @@
 			"opcoes": [
 				{
 					"texto": "Vou ouvir cada um.",
+					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n4"
+				},
+				{
+					"texto": "Começo pela Dona Socorro, então.",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n4"
+				},
+				{
+					"texto": "Pode contar comigo para chegar a um acordo.",
 					"tipo": "empatia",
 					"peso": 0,
 					"tensao": 0,
