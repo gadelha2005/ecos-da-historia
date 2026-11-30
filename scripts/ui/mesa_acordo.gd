@@ -100,6 +100,7 @@ func confirmar() -> void:
 		return
 	r["dica"] = str(regras.get("dicas", {}).get(r["motivo"], ""))
 	GameState.pontuacao[GameState.FASE_1979] = r["c"]
+	Audio.tocar_efeito("acerto" if r["aprovado"] else "erro")
 	confirmada.emit(r)
 	queue_free()
 

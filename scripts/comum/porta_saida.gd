@@ -46,7 +46,9 @@ var _ocupada: bool = false
 
 
 func _ready() -> void:
-	som.stream = _som_clique()
+	som.stream = Audio.efeito("fechadura")
+	if som.stream == null:
+		som.stream = _som_clique()
 	for fase in fechaduras.size():
 		_pintar(fase, GameState.chaves_encaixadas[fase])
 
@@ -126,6 +128,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## N5.1: porta aberta com luz, laboratório colorido, fala do ECO e o Catalisador entra na luz.
 func _sair_pela_luz(jogador: Player) -> void:
+	Audio.tocar_efeito("porta_abrir")
 	var luz: Sprite2D = null
 	if sprite_porta:
 		sprite_porta.texture = PORTA_ABERTA

@@ -1,5 +1,6 @@
 extends Node
 signal chave_recebida(fase: int)
+signal prova_recebida(id: String)  # [P4] som de item
 
 const TOTAL_FASES: int = 4
 const FASE_1904: int = 0
@@ -118,6 +119,7 @@ func tem_prova(id: String) -> bool:
 func dar_prova(id: String) -> void:
 	if not provas.has(id):
 		provas.append(id)
+		prova_recebida.emit(id)
 
 
 func guardar_dica(morador_id: String, texto: String) -> void:

@@ -28,6 +28,7 @@ func _ready() -> void:
 ## Mostra o card e só retorna quando o jogador fechar.
 ## `chave`: texto opcional mostrado acima do título (ex.: "Você recebeu a Chave da Saúde!").
 func mostrar(dados: Dictionary, imagem: Texture2D = null, chave: String = "") -> void:
+	Audio.tocar_efeito("card")
 	titulo.text = str(dados.get("titulo", "Você sabia?"))
 	subtitulo.text = str(dados.get("subtitulo", ""))
 	subtitulo.visible = subtitulo.text != ""

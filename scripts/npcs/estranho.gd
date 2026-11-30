@@ -73,15 +73,18 @@ func _conversar_1982() -> void:
 	var resultado: Dictionary = await DialogoManager.iniciar(dialogo)
 	gastou_tempo.emit(maxi(1, int(resultado.get("tempo", 1))))
 	if resultado.get("falhou", false):
+		Audio.tocar_efeito("tensao")
 		await _mostrar(["Assim não! Pode ir embora."], nome_de(morador_id))
 		await _eco(["Ele fechou a porta. Estranhos não devem nada a ninguém: mandar não funciona.", "Dá para tentar de novo, mas vai custar mais tempo."])
 		return
 	if not _convenceu(resultado):
+		Audio.tocar_efeito("erro")
 		var d := DialogoLoader.carregar(dialogo)
 		await _mostrar(["Hum... não sei, não. Volte outra hora."], nome_de(morador_id))
 		await _eco([d.dica if d and d.dica != "" else "Tente de outro jeito."])
 		return
 	GameState.estranhos_1982[morador_id] = CONVENCIDO
+	Audio.tocar_efeito("acerto")
 
 
 func _convenceu(resultado: Dictionary) -> bool:
@@ -112,6 +115,7 @@ func _tentar_favor() -> void:
 		if grafo.e_da_escola(item):
 			if not item in GameState.itens_escola:
 				GameState.itens_escola.append(item)
+				Audio.tocar_efeito("item")
 		elif not item in GameState.itens_troca:
 			GameState.itens_troca.append(item)
 		recebidos.append("Você recebeu: %s." % grafo.nome_item(item))

@@ -1,20 +1,63 @@
 {
 	"titulo": "Ecos da História",
 	"secoes": [
-		{ "titulo": "Equipe", "linhas": ["Pedro Gadelha Paula", "Tiago", "Artur", "Leo"] },
-		{ "titulo": "Projeto", "linhas": ["Curso de Ciência da Computação", "Universidade de Fortaleza (Unifor)"] },
-		{ "titulo": "Fontes históricas", "linhas": [
-			"Lei nº 1.261, de 31 de outubro de 1904, e a Revolta da Vacina (Rio de Janeiro, 1904)",
-			"A campanha de vacinação de Oswaldo Cruz",
-			"Fundação Edson Queiroz e a história da Unifor",
-			"Constituição Federal de 1988: meio ambiente, função social da propriedade e direitos indígenas",
-			"Discurso de Ailton Krenak na Assembleia Nacional Constituinte (1987)",
-			"Escola Yolanda Queiroz, fundada em 2 de junho de 1982"
-		] },
-		{ "titulo": "Aviso", "linhas": ["Os personagens e episódios das fases são fictícios,", "inspirados em fatos e lugares reais."] },
-		{ "titulo": "Ferramentas", "linhas": ["Godot Engine 4", "Python e Pillow (pixel art gerada por código)", "Gemini (artes de referência do storyboard)"] },
-		{ "titulo": "Música e sons", "linhas": ["Sons provisórios gerados pelo próprio jogo"] },
-		{ "titulo": "Agradecimentos", "linhas": ["Aos professores, colegas e a todos que jogaram as versões de teste."] }
+		{
+			"titulo": "Equipe",
+			"linhas": [
+				"Pedro Gadelha Paula",
+				"Tiago",
+				"Artur",
+				"Leo"
+			]
+		},
+		{
+			"titulo": "Projeto",
+			"linhas": [
+				"Curso de Ciência da Computação",
+				"Universidade de Fortaleza (Unifor)"
+			]
+		},
+		{
+			"titulo": "Fontes históricas",
+			"linhas": [
+				"Lei nº 1.261, de 31 de outubro de 1904, e a Revolta da Vacina (Rio de Janeiro, 1904)",
+				"A campanha de vacinação de Oswaldo Cruz",
+				"Fundação Edson Queiroz e a história da Unifor",
+				"Constituição Federal de 1988: meio ambiente, função social da propriedade e direitos indígenas",
+				"Discurso de Ailton Krenak na Assembleia Nacional Constituinte (1987)",
+				"Escola Yolanda Queiroz, fundada em 2 de junho de 1982"
+			]
+		},
+		{
+			"titulo": "Aviso",
+			"linhas": [
+				"Os personagens e episódios das fases são fictícios,",
+				"inspirados em fatos e lugares reais."
+			]
+		},
+		{
+			"titulo": "Ferramentas",
+			"linhas": [
+				"Godot Engine 4",
+				"Python, Pillow e NumPy (pixel art e áudio gerados por código)",
+				"FFmpeg (Ogg Vorbis)",
+				"Gemini (artes de referência do storyboard)"
+			]
+		},
+		{
+			"titulo": "Música e sons",
+			"linhas": [
+				"Todas as músicas e efeitos foram compostos e sintetizados por código para este jogo",
+				"(assets/originais/audio/gerar_audio.py), sem amostras de terceiros.",
+				"Temas: menu, laboratório, 1904, baião de 1973, mata de 1979, obra de 1982, final e créditos."
+			]
+		},
+		{
+			"titulo": "Agradecimentos",
+			"linhas": [
+				"Aos professores, colegas e a todos que jogaram as versões de teste."
+			]
+		}
 	],
 	"fim": "A história continua a ecoar."
 }

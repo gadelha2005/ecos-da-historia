@@ -134,12 +134,14 @@ func _conversar() -> void:
 	if resultado.get("falhou", false) and DialogoManager.tensao >= DialogoManager.LIMITE_TENSAO:
 		await _tensao_estourou()
 	var aprovado := AvaliadorConversa.avaliar(morador_id, dialogo, resultado, fase)
+	Audio.tocar_efeito("acerto" if aprovado else "erro")
 	get_tree().call_group("moradores", "atualizar_indicador")
 	conversa_terminou.emit(morador_id, aprovado)
 
 
 ## A tensão chegou ao máximo: o morador encerra a conversa irritado e o ECO explica.
 func _tensao_estourou() -> void:
+	Audio.tocar_efeito("tensao")
 	await _mostrar([FALA_TENSAO], nome_de(morador_id))
 	await _eco(["A tensão chegou ao limite e a conversa acabou. Respostas autoritárias irritam as pessoas."])
 

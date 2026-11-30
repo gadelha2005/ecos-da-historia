@@ -102,6 +102,7 @@ func _process(_delta: float) -> void:
 	if _dia_acabou:
 		_fim_do_dia()
 	elif not _avisos_pendentes.is_empty() and mensagem:
+		Audio.tocar_efeito("relogio")
 		mensagem.eco([_avisos_pendentes.pop_front()])
 
 

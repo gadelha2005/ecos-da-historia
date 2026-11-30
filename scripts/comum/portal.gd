@@ -126,6 +126,7 @@ func _definir_intensidade(valor: float) -> void:
 
 func _ir_para(caminho: String, spawn: String = "") -> bool:
 	if ResourceLoader.exists(caminho):
+		Audio.tocar_efeito("portal")
 		SceneManager.trocar_cena(caminho, spawn)
 		return true
 	print("Ainda não existe: ", caminho)
