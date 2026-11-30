@@ -1,0 +1,33 @@
+{
+	"porta": [
+		"As quatro chaves giraram juntas. A porta está aberta.",
+		"Olhe à sua volta, {nome}: o laboratório inteiro tem cor de novo. Vamos lá fora."
+	],
+	"chegada": [
+		"Este é o campus da Unifor em 2026. Ele também tinha perdido a cor.",
+		"Cada eco que você salvou devolve um pedaço dele. Olhe."
+	],
+	"ondas": [
+		["1904. O mato, os cajueiros e a trilha de areia. Aqui antes não havia nada, e um povoado aprendeu a confiar na vacina."],
+		["1973. A biblioteca, o auditório e o mural da primeira Mostra. A cultura do bairro entrou na universidade."],
+		["1979. A lagoa e a mata preservadas. As duas partes aceitaram o acordo, e a natureza ficou."],
+		["1982. A Escola Yolanda Queiroz. As crianças ainda estudam aqui, e o bairro inteiro ajudou a abrir o portão."]
+	],
+	"hoje": [
+		"E agora o resto: a Unifor de hoje, feita de muita gente.",
+		"Ande pelo campus, {nome}. Os totens contam o que cada época deixou. Quando quiser, saia pelo portão principal."
+	],
+	"dica_passeio": "Ande pelo campus. Saia pelo portão principal quando quiser.",
+	"marcos": [
+		{ "titulo": "1904 · Saúde", "texto": "Os cajueiros guardam o lugar onde a brigada encontrou o povoado. Ouvir antes de responder foi o que fez a vacina chegar." },
+		{ "titulo": "1973 · Cultura", "texto": "O mural da primeira Mostra continua de pé. Renda de bilro, cordel, teatro e pintura dividindo a mesma parede." },
+		{ "titulo": "1979 · Natureza", "texto": "A lagoa e a mata ficaram porque comunidade e empreendimento aceitaram o mesmo acordo." },
+		{ "titulo": "1982 · Educação", "texto": "A Escola Yolanda Queiroz abriu em 2 de junho de 1982. Hoje outras crianças correm pelo mesmo pátio." }
+	],
+	"despedida": [
+		"{nome}, a máquina do tempo destravou. Eu volto a ser só um eco.",
+		"A saúde, a cultura, a natureza e a educação continuam aqui, no campus, nas pessoas que passam por ele.",
+		"Obrigado por ouvir cada época antes de responder."
+	],
+	"frase_final": "A história continua a ecoar."
+}

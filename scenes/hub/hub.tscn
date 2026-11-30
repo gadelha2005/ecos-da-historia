@@ -465,8 +465,10 @@ fase = 3
 cena_destino = "res://scenes/fases/fase_1982.tscn"
 spawn_destino = "Spawn_Inicio"
 
-[node name="Porta" parent="." instance=ExtResource("k12_porta")]
+[node name="Porta" parent="." node_paths=PackedStringArray("sprite_porta", "filtro_cor") instance=ExtResource("k12_porta")]
 position = Vector2(240, 38)
+sprite_porta = NodePath("../PortaSaida")
+filtro_cor = NodePath("../FiltroCor")
 
 [node name="Passagem" parent="Porta"]
 visible = false

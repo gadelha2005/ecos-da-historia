@@ -1,32 +1,914 @@
 [gd_scene format=3 uid="uid://dw4cdl3lnokpw"]
 
-[node name="Final" type="Control"]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[ext_resource type="Script" path="res://scripts/final/cena_final.gd" id="1_cena"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/hub/filtro_cor.tscn" id="3_filtro"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/seguidor.tscn" id="4_seguidor"]
+[ext_resource type="Script" path="res://scripts/final/marco_epoca.gd" id="5_marco"]
+[ext_resource type="Script" path="res://scripts/final/passeio.gd" id="6_passeio"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/chao_campus.png" id="t_chao_campus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/bloco_lab.png" id="t_bloco_lab"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/portao_campus.png" id="t_portao_campus"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/chafariz.png" id="t_chafariz"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/banco.png" id="t_banco"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/poste.png" id="t_poste"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/marco.png" id="t_marco"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/mural_mostra.png" id="t_mural_mostra"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/ipe_amarelo.png" id="t_ipe_amarelo"]
+[ext_resource type="Texture2D" path="res://assets/sprites/final/parquinho.png" id="t_parquinho"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/cajueiro.png" id="t_cajueiro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/coqueiro.png" id="t_coqueiro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/escola.png" id="t_escola"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1979/casa_taipa_palha.png" id="t_casa_taipa"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1973/predio_biblioteca.png" id="t_biblioteca"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1979/arvore_mata_1.png" id="t_mata_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1979/arvore_mata_2.png" id="t_mata_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1979/mangueira_grande.png" id="t_mangueira"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_estudante_1.tres" id="f_estudante_1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_estudante_2.tres" id="f_estudante_2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_estudante_3.tres" id="f_estudante_3"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_estudante_4.tres" id="f_estudante_4"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_crianca_hoje_1.tres" id="f_crianca_hoje_1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_crianca_hoje_2.tres" id="f_crianca_hoje_2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/final/morador_crianca_hoje_3.tres" id="f_crianca_hoje_3"]
 
-[node name="Fundo" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
+[sub_resource type="RectangleShape2D" id="Shape_Borda"]
+size = Vector2(640, 16)
 
-[node name="Texto" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 96
-text = "Fim"
+[sub_resource type="RectangleShape2D" id="Shape_BordaV"]
+size = Vector2(16, 400)
+
+[sub_resource type="RectangleShape2D" id="Shape_BlocoLab"]
+size = Vector2(176, 26)
+
+[sub_resource type="RectangleShape2D" id="Shape_Chafariz"]
+size = Vector2(40, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_Pilar"]
+size = Vector2(16, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_Banco1"]
+size = Vector2(22, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Banco2"]
+size = Vector2(22, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste1"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste2"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste3"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste4"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Ipe1"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Ipe2"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro1"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro2"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro3"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro4"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro5"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro6"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro7"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_CasaTaipa"]
+size = Vector2(56, 12)
+
+[sub_resource type="RectangleShape2D" id="Shape_Biblioteca"]
+size = Vector2(160, 24)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mural"]
+size = Vector2(96, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro1"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Banco3"]
+size = Vector2(22, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mata1"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mata2"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mata3"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mata4"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mata5"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Mangueira"]
+size = Vector2(20, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_Lagoa"]
+size = Vector2(136, 70)
+
+[sub_resource type="RectangleShape2D" id="Shape_Escola"]
+size = Vector2(170, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_Parquinho"]
+size = Vector2(44, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro2"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Marco0"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_MarcoI0"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_Marco1"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_MarcoI1"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_Marco2"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_MarcoI2"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_Marco3"]
+size = Vector2(14, 6)
+
+[sub_resource type="RectangleShape2D" id="Shape_MarcoI3"]
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="Shape_Saida"]
+size = Vector2(88, 10)
+
+[node name="Final" type="Node2D" node_paths=PackedStringArray("jogador", "filtro_cor", "passantes", "saida")]
+y_sort_enabled = true
+script = ExtResource("1_cena")
+jogador = NodePath("Cenario/Player")
+filtro_cor = NodePath("FiltroCor")
+passantes = NodePath("Cenario/Passantes")
+saida = NodePath("Saida")
+
+[node name="Chao" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("t_chao_campus")
+centered = false
+
+[node name="Zonas" type="Node2D" parent="."]
+visible = false
+
+[node name="Zona_1904" type="ColorRect" parent="Zonas"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 210.0
+offset_bottom = 190.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.2)
+
+[node name="Zona_1973" type="ColorRect" parent="Zonas"]
+offset_left = 430.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 190.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.2)
+
+[node name="Zona_1979" type="ColorRect" parent="Zonas"]
+offset_left = 0.0
+offset_top = 190.0
+offset_right = 210.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.2)
+
+[node name="Zona_1982" type="ColorRect" parent="Zonas"]
+offset_left = 430.0
+offset_top = 190.0
+offset_right = 640.0
+offset_bottom = 400.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.2)
+
+[node name="Cenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BlocoLab" type="StaticBody2D" parent="Cenario"]
+position = Vector2(320, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/BlocoLab"]
+position = Vector2(0, -13)
+shape = SubResource("Shape_BlocoLab")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/BlocoLab"]
+texture = ExtResource("t_bloco_lab")
+centered = false
+offset = Vector2(-88, -72)
+
+[node name="NomeLab" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 280.0
+offset_top = 46
+offset_right = 600.0
+offset_bottom = 86
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.15, 0.2, 0.3, 1)
+text = "LABORATÓRIO DE COMPUTAÇÃO"
 horizontal_alignment = 1
-vertical_alignment = 1
+
+[node name="Chafariz" type="StaticBody2D" parent="Cenario"]
+position = Vector2(320, 224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Chafariz"]
+position = Vector2(0, -6)
+shape = SubResource("Shape_Chafariz")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Chafariz"]
+texture = ExtResource("t_chafariz")
+centered = false
+offset = Vector2(-24, -32)
+
+[node name="Portao" type="Node2D" parent="Cenario"]
+position = Vector2(320, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Portao"]
+z_index = 1
+texture = ExtResource("t_portao_campus")
+centered = false
+offset = Vector2(-68, -56)
+
+[node name="Pilares" type="StaticBody2D" parent="Cenario/Portao"]
+
+[node name="Esq" type="CollisionShape2D" parent="Cenario/Portao/Pilares"]
+position = Vector2(-56, -5)
+shape = SubResource("Shape_Pilar")
+
+[node name="Dir" type="CollisionShape2D" parent="Cenario/Portao/Pilares"]
+position = Vector2(56, -5)
+shape = SubResource("Shape_Pilar")
+
+[node name="NomeUnifor" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 256.0
+offset_top = 346
+offset_right = 768.0
+offset_bottom = 386
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+text = "UNIVERSIDADE DE FORTALEZA"
+horizontal_alignment = 1
+
+[node name="Banco1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(262, 184)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Banco1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Banco1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Banco1"]
+texture = ExtResource("t_banco")
+centered = false
+offset = Vector2(-12, -12)
+
+[node name="Banco2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(378, 184)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Banco2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Banco2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Banco2"]
+texture = ExtResource("t_banco")
+centered = false
+offset = Vector2(-12, -12)
+
+[node name="Poste1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(290, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste1"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -40)
+
+[node name="Poste2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(350, 110)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste2"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -40)
+
+[node name="Poste3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(290, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste3"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste3"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -40)
+
+[node name="Poste4" type="StaticBody2D" parent="Cenario"]
+position = Vector2(350, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste4"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste4"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -40)
+
+[node name="Ipe1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(218, 252)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Ipe1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Ipe1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Ipe1"]
+texture = ExtResource("t_ipe_amarelo")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="Ipe2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(422, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Ipe2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Ipe2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Ipe2"]
+texture = ExtResource("t_ipe_amarelo")
+centered = false
+offset = Vector2(-20, -52)
+
+[node name="Cajueiro1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(30, 56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro1"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(96, 34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro2"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(170, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro3"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro3"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro4" type="StaticBody2D" parent="Cenario"]
+position = Vector2(40, 150)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro4"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro4"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro5" type="StaticBody2D" parent="Cenario"]
+position = Vector2(120, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro5"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro5"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro6" type="StaticBody2D" parent="Cenario"]
+position = Vector2(190, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro6"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro6"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro7" type="StaticBody2D" parent="Cenario"]
+position = Vector2(150, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro7"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro7")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro7"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="CasaTaipa" type="StaticBody2D" parent="Cenario"]
+position = Vector2(62, 112)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/CasaTaipa"]
+position = Vector2(0, -6)
+shape = SubResource("Shape_CasaTaipa")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/CasaTaipa"]
+texture = ExtResource("t_casa_taipa")
+centered = false
+offset = Vector2(-32, -56)
+
+[node name="Biblioteca" type="StaticBody2D" parent="Cenario"]
+position = Vector2(522, 96)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Biblioteca"]
+position = Vector2(0, -12)
+shape = SubResource("Shape_Biblioteca")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Biblioteca"]
+texture = ExtResource("t_biblioteca")
+centered = false
+offset = Vector2(-80, -80)
+
+[node name="NomeBiblioteca" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 492.0
+offset_top = 41
+offset_right = 732.0
+offset_bottom = 81
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.12, 0.12, 0.14, 1)
+text = "BIBLIOTECA"
+horizontal_alignment = 1
+
+[node name="Mural" type="StaticBody2D" parent="Cenario"]
+position = Vector2(540, 164)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mural"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_Mural")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mural"]
+texture = ExtResource("t_mural_mostra")
+centered = false
+offset = Vector2(-48, -40)
+
+[node name="NomeMural" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 495.0
+offset_top = 166
+offset_right = 855.0
+offset_bottom = 206
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+text = "1ª MOSTRA DE CULTURA · 1973"
+horizontal_alignment = 1
+
+[node name="Coqueiro1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(626, 120)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro1"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Banco3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(464, 176)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Banco3"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Banco3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Banco3"]
+texture = ExtResource("t_banco")
+centered = false
+offset = Vector2(-12, -12)
+
+[node name="Mata1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(22, 246)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mata1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Mata1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mata1"]
+texture = ExtResource("t_mata_1")
+centered = false
+offset = Vector2(-20, -56)
+
+[node name="Mata2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(68, 236)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mata2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Mata2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mata2"]
+texture = ExtResource("t_mata_2")
+centered = false
+offset = Vector2(-20, -56)
+
+[node name="Mata3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(150, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mata3"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Mata3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mata3"]
+texture = ExtResource("t_mata_1")
+centered = false
+offset = Vector2(-20, -56)
+
+[node name="Mata4" type="StaticBody2D" parent="Cenario"]
+position = Vector2(24, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mata4"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Mata4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mata4"]
+texture = ExtResource("t_mata_2")
+centered = false
+offset = Vector2(-20, -56)
+
+[node name="Mata5" type="StaticBody2D" parent="Cenario"]
+position = Vector2(196, 396)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mata5"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Mata5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mata5"]
+texture = ExtResource("t_mata_1")
+centered = false
+offset = Vector2(-20, -56)
+
+[node name="Mangueira" type="StaticBody2D" parent="Cenario"]
+position = Vector2(120, 396)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Mangueira"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Mangueira")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Mangueira"]
+texture = ExtResource("t_mangueira")
+centered = false
+offset = Vector2(-48, -80)
+
+[node name="Lagoa" type="StaticBody2D" parent="Cenario"]
+position = Vector2(104, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Lagoa"]
+shape = SubResource("Shape_Lagoa")
+
+[node name="Escola" type="StaticBody2D" parent="Cenario"]
+position = Vector2(535, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Escola"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Escola")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Escola"]
+texture = ExtResource("t_escola")
+centered = false
+offset = Vector2(-88, -84)
+
+[node name="NomeEscola" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 509.0
+offset_top = 249
+offset_right = 717.0
+offset_bottom = 289
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.96, 0.94, 0.86, 1)
+text = "ESCOLA YOLANDA QUEIROZ"
+horizontal_alignment = 1
+
+[node name="Parquinho" type="StaticBody2D" parent="Cenario"]
+position = Vector2(598, 386)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Parquinho"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Parquinho")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Parquinho"]
+texture = ExtResource("t_parquinho")
+centered = false
+offset = Vector2(-24, -32)
+
+[node name="Coqueiro2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(630, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro2"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Marco1904" type="StaticBody2D" parent="Cenario"]
+position = Vector2(184, 178)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1904"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Marco0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Marco1904"]
+texture = ExtResource("t_marco")
+centered = false
+offset = Vector2(-10, -30)
+
+[node name="Ano" type="Label" parent="Cenario/Marco1904"]
+z_index = 2
+offset_left = -12.0
+offset_top = -19.0
+offset_right = 84.0
+offset_bottom = 21.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.15, 0.25, 0.4, 1)
+text = "1904"
+horizontal_alignment = 1
+
+[node name="Leitura" type="Area2D" parent="Cenario/Marco1904"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_marco")
+fase = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1904/Leitura"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MarcoI0")
+
+[node name="Marco1973" type="StaticBody2D" parent="Cenario"]
+position = Vector2(446, 124)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1973"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Marco1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Marco1973"]
+texture = ExtResource("t_marco")
+centered = false
+offset = Vector2(-10, -30)
+
+[node name="Ano" type="Label" parent="Cenario/Marco1973"]
+z_index = 2
+offset_left = -12.0
+offset_top = -19.0
+offset_right = 84.0
+offset_bottom = 21.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.15, 0.25, 0.4, 1)
+text = "1973"
+horizontal_alignment = 1
+
+[node name="Leitura" type="Area2D" parent="Cenario/Marco1973"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_marco")
+fase = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1973/Leitura"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MarcoI1")
+
+[node name="Marco1979" type="StaticBody2D" parent="Cenario"]
+position = Vector2(196, 228)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1979"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Marco2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Marco1979"]
+texture = ExtResource("t_marco")
+centered = false
+offset = Vector2(-10, -30)
+
+[node name="Ano" type="Label" parent="Cenario/Marco1979"]
+z_index = 2
+offset_left = -12.0
+offset_top = -19.0
+offset_right = 84.0
+offset_bottom = 21.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.15, 0.25, 0.4, 1)
+text = "1979"
+horizontal_alignment = 1
+
+[node name="Leitura" type="Area2D" parent="Cenario/Marco1979"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_marco")
+fase = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1979/Leitura"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MarcoI2")
+
+[node name="Marco1982" type="StaticBody2D" parent="Cenario"]
+position = Vector2(446, 330)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1982"]
+position = Vector2(0, -3)
+shape = SubResource("Shape_Marco3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Marco1982"]
+texture = ExtResource("t_marco")
+centered = false
+offset = Vector2(-10, -30)
+
+[node name="Ano" type="Label" parent="Cenario/Marco1982"]
+z_index = 2
+offset_left = -12.0
+offset_top = -19.0
+offset_right = 84.0
+offset_bottom = 21.0
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.15, 0.25, 0.4, 1)
+text = "1982"
+horizontal_alignment = 1
+
+[node name="Leitura" type="Area2D" parent="Cenario/Marco1982"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("5_marco")
+fase = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marco1982/Leitura"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MarcoI3")
+
+[node name="Passantes" type="Node2D" parent="Cenario"]
+y_sort_enabled = true
+
+[node name="Estudantes" type="Node2D" parent="Cenario/Passantes"]
+y_sort_enabled = true
+script = ExtResource("6_passeio")
+area = Rect2(232, 110, 176, 270)
+
+[node name="Estudante1" parent="Cenario/Passantes/Estudantes" instance=ExtResource("4_seguidor")]
+position = Vector2(304, 150)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 34.0
+frames = ExtResource("f_estudante_1")
+
+[node name="Estudante2" parent="Cenario/Passantes/Estudantes" instance=ExtResource("4_seguidor")]
+position = Vector2(336, 270)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 34.0
+frames = ExtResource("f_estudante_2")
+
+[node name="Estudante3" parent="Cenario/Passantes/Estudantes" instance=ExtResource("4_seguidor")]
+position = Vector2(250, 200)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 34.0
+frames = ExtResource("f_estudante_3")
+
+[node name="Estudante4" parent="Cenario/Passantes/Estudantes" instance=ExtResource("4_seguidor")]
+position = Vector2(400, 206)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 34.0
+frames = ExtResource("f_estudante_4")
+
+[node name="Criancas" type="Node2D" parent="Cenario/Passantes"]
+y_sort_enabled = true
+script = ExtResource("6_passeio")
+area = Rect2(456, 304, 164, 76)
+espera_max = 1.2
+
+[node name="Crianca1" parent="Cenario/Passantes/Criancas" instance=ExtResource("4_seguidor")]
+position = Vector2(480, 330)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 44.0
+frames = ExtResource("f_crianca_hoje_1")
+
+[node name="Crianca2" parent="Cenario/Passantes/Criancas" instance=ExtResource("4_seguidor")]
+position = Vector2(540, 360)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 44.0
+frames = ExtResource("f_crianca_hoje_2")
+
+[node name="Crianca3" parent="Cenario/Passantes/Criancas" instance=ExtResource("4_seguidor")]
+position = Vector2(590, 320)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+velocidade = 44.0
+frames = ExtResource("f_crianca_hoje_3")
+
+[node name="Player" parent="Cenario" instance=ExtResource("2_player")]
+position = Vector2(320, 108)
+
+[node name="Bordas" type="StaticBody2D" parent="."]
+
+[node name="Cima" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(320, -8)
+shape = SubResource("Shape_Borda")
+
+[node name="Baixo" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(320, 408)
+shape = SubResource("Shape_Borda")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(-8, 200)
+shape = SubResource("Shape_BordaV")
+
+[node name="Direita" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(648, 200)
+shape = SubResource("Shape_BordaV")
+
+[node name="Saida" type="Area2D" parent="."]
+position = Vector2(320, 394)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Saida"]
+shape = SubResource("Shape_Saida")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Inicio" type="Marker2D" parent="Spawns" groups=["spawn"]]
+position = Vector2(320, 108)
+
+[node name="FiltroCor" parent="." instance=ExtResource("3_filtro")]
+ler_game_state = false

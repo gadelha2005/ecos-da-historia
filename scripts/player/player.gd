@@ -6,6 +6,8 @@ extends CharacterBody2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 var pode_mover: bool = true
 var direcao_olhando: Vector2 = Vector2.DOWN
+## Animação de andar durante cenas (o jogador travado, movido por tween). Ver andar_ate().
+var andando_em_cena: bool = false
 
 
 func _physics_process(_delta: float) -> void:
@@ -52,7 +54,7 @@ func _interagir() -> void:
 		mais_perto.interagir(self)
 		
 func _atualizar_animacao() -> void:
-	var prefixo := "andar_" if velocity != Vector2.ZERO else "idle_"
+	var prefixo := "andar_" if velocity != Vector2.ZERO or andando_em_cena else "idle_"
 	var sufixo := "baixo"
 	if direcao_olhando.y < 0.0:
 		sufixo = "cima"
@@ -74,3 +76,16 @@ func definir_limites(area: Rect2i) -> void:
 	camera.limit_top = area.position.y
 	camera.limit_right = area.end.x
 	camera.limit_bottom = area.end.y
+
+
+## Anda sozinho até `alvo` (posição global) numa cena, sem colisão. Use com await.
+func andar_ate(alvo: Vector2, velocidade_cena: float = 40.0) -> void:
+	var delta := alvo - global_position
+	if delta.length() < 0.5:
+		return
+	direcao_olhando = Vector2(signf(delta.x), 0.0) if absf(delta.x) > absf(delta.y) else Vector2(0.0, signf(delta.y))
+	andando_em_cena = true
+	var tw := create_tween()
+	tw.tween_property(self, "global_position", alvo, delta.length() / velocidade_cena)
+	await tw.finished
+	andando_em_cena = false

@@ -4,11 +4,16 @@ extends Area2D
 ## encaixar(fase): a chave aparece, desliza até a fechadura, gira e a fechadura acende
 ## (no fim chama GameState.encaixar_chave). No _ready, as fechaduras já encaixadas aparecem
 ## preenchidas sem animação. Com as 4 encaixadas, interagir abre a porta e vai para o final.
+## [P1] N5.1: as chaves giram, a porta (sprite do hub) se abre com luz, o laboratório inteiro
+## ganha cor, o ECO fala e o Catalisador anda até a luz. Clarão branco e cena final.
 
 signal chave_encaixada(fase: int)
 signal porta_aberta
 
 const CENA_FINAL := "res://scenes/final/final.tscn"
+const CAMINHO_TEXTOS := "res://data/textos/final.json"
+const PORTA_ABERTA: Texture2D = preload("res://assets/sprites/hub/lab/porta_aberta.png")
+const LUZ_PORTA: Texture2D = preload("res://assets/sprites/hub/lab/luz_porta.png")
 ## Arte do K9 (Leo): fechaduras 8x8 e chaves 16x16, na ordem das épocas.
 const FECHADURA_VAZIA: Texture2D = preload("res://assets/sprites/hub/chaves/fechadura_vazia.png")
 const FECHADURAS: Array[Texture2D] = [
@@ -25,6 +30,11 @@ const CHAVES: Array[Texture2D] = [
 ]
 ## Escala da chave durante a animação (a arte tem 16x16; a porta tem 32 de largura).
 const ESCALA_CHAVE := Vector2(0.75, 0.75)
+
+## Sprite da porta desenhada no hub (troca pela porta aberta). Opcional.
+@export var sprite_porta: Sprite2D
+## Filtro de cor do hub: o laboratório inteiro ganha cor quando a porta abre. Opcional.
+@export var filtro_cor: Node
 
 var _ocupada: bool = false
 
@@ -98,6 +108,7 @@ func interagir(jogador: Player) -> void:
 	var faltam := GameState.TOTAL_FASES - encaixadas()
 	if faltam <= 0:
 		await abrir()
+		await _sair_pela_luz(jogador)
 		if not _ir_para(CENA_FINAL):
 			jogador.pode_mover = true
 		return
@@ -113,6 +124,75 @@ func _unhandled_input(event: InputEvent) -> void:
 		print("Debug: todas as chaves liberadas")
 
 
+## N5.1: porta aberta com luz, laboratório colorido, fala do ECO e o Catalisador entra na luz.
+func _sair_pela_luz(jogador: Player) -> void:
+	var luz: Sprite2D = null
+	if sprite_porta:
+		sprite_porta.texture = PORTA_ABERTA
+		luz = Sprite2D.new()
+		luz.texture = LUZ_PORTA
+		luz.centered = false
+		luz.offset = Vector2(-48, -26)
+		luz.z_index = 5
+		var mistura := CanvasItemMaterial.new()
+		mistura.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+		luz.material = mistura
+		luz.modulate.a = 0.0
+		sprite_porta.add_child(luz)
+	var tw := create_tween().set_parallel(true)
+	if luz:
+		tw.tween_property(luz, "modulate:a", 1.0, 1.2)
+	if filtro_cor and filtro_cor.has_method("definir_t_geral"):
+		var geral: float = filtro_cor.valor_t_geral()
+		tw.tween_method(filtro_cor.definir_t_geral, geral, 1.0, 1.5)
+		for fase in GameState.TOTAL_FASES:
+			filtro_cor.animar_zona(fase, 1.5)
+	var cena := get_tree().current_scene
+	if cena and cena.has_method("colorir_laboratorio"):
+		cena.colorir_laboratorio(1.5)
+	await tw.finished
+
+	var mensagem := get_node_or_null("/root/Mensagem")
+	var falas := _falas("porta")
+	if mensagem and not falas.is_empty():
+		await mensagem.eco(falas)
+
+	if jogador and sprite_porta:
+		jogador.collision_mask = 0
+		var porta_pos := sprite_porta.global_position
+		await jogador.andar_ate(Vector2(porta_pos.x, jogador.global_position.y), 50.0)
+		var entrar := create_tween().set_parallel(true)
+		entrar.tween_property(jogador, "modulate:a", 0.0, 0.9)
+		jogador.andar_ate(porta_pos + Vector2(0, 2), 30.0)
+		await entrar.finished
+	await _clarao()
+
+
+## Tela branca que cobre tudo antes de trocar para a cena final.
+func _clarao() -> void:
+	var camada := CanvasLayer.new()
+	camada.layer = 90
+	var branco := ColorRect.new()
+	branco.color = Color(1, 1, 0.96, 0)
+	branco.set_anchors_preset(Control.PRESET_FULL_RECT)
+	branco.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	camada.add_child(branco)
+	get_tree().current_scene.add_child(camada)
+	var tw := create_tween()
+	tw.tween_property(branco, "color:a", 1.0, 0.8)
+	await tw.finished
+
+
+func _falas(grupo: String) -> Array[String]:
+	var saida: Array[String] = []
+	var dados: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMINHO_TEXTOS)) if FileAccess.file_exists(CAMINHO_TEXTOS) else null
+	if dados is Dictionary:
+		var nome := GameState.nome_jogador if GameState.nome_jogador != "" else "Catalisador"
+		for linha in dados.get(grupo, []):
+			saida.append(str(linha).replace("{nome}", nome))
+	return saida
+
+
 func _pintar(fase: int, cheia: bool) -> void:
 	fechaduras[fase].texture = FECHADURAS[fase] if cheia else FECHADURA_VAZIA
 
@@ -126,6 +206,8 @@ func _ir_para(caminho: String, spawn: String = "") -> bool:
 
 
 func _mostrar(linhas: Array[String]) -> void:
+	if linhas.is_empty():
+		return
 	var mensagem := get_node_or_null("/root/Mensagem")
 	if mensagem:
 		await mensagem.mostrar(linhas)
