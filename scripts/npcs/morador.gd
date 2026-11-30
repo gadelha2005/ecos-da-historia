@@ -29,6 +29,15 @@ const NOMES: Dictionary = {
 	"engenheiro": "Dr. Heitor, engenheiro",
 	"investidor": "Sr. Otávio, investidor",
 	"operario": "Zé Carlos, operário",
+	"professor_escola": "Professor Edmar",
+	"motorista": "Seu Valdir, motorista",
+	"vendedora": "Dona Fátima, tapioqueira",
+	"pedreiro": "Seu Bené, pedreiro",
+	"menina": "Clarinha, da bicicleta",
+	"costureira": "Dona Zuleide, costureira",
+	"marceneiro": "Seu Damião, marceneiro",
+	"dono_venda": "Seu Nonato, da venda",
+	"vigia": "Seu Expedito, vigia",
 }
 
 ## Fala do morador quando a tensão estoura (chega a 100).

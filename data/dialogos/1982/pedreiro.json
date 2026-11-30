@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "O Seu Bené respeita quem trabalha junto. Ofereça ajuda com os tijolos.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Opa, chegou na hora errada. Estou no meio da massa. Todo mundo aparece pedindo coisa, e ninguém pega num tijolo.",
+			"opcoes": [
+				{
+					"texto": "Deve ser pesado fazer tudo sozinho. Posso dar uma mão?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "Eu preciso de parafusos para consertar as carteiras da escola.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "Anda logo, homem, me dá esses parafusos.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Ajudar, é? Tem uma pilha de tijolo ali esperando.",
+			"opcoes": [
+				{
+					"texto": "Então bora, eu carrego com o senhor.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Tijolo é com o senhor. Eu só vim pelos parafusos.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Assim que se fala. Pegue ali o carrinho.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

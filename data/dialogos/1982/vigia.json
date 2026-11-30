@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "O Seu Expedito está com medo de perder o emprego. Ajude a achar a chave.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Alto lá! Aqui é obra, não pode entrar. Meu trabalho é não deixar nada sair daqui. E ainda perdi a chave do portão.",
+			"opcoes": [
+				{
+					"texto": "O senhor deve estar preocupado com essa chave. Posso ajudar a procurar?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "Um quadro-negro da escola foi parar aí dentro por engano.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "Abra esse portão agora ou eu chamo seu patrão.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Quadro-negro? Tem um aqui, sim. Mas sem a chave, nem eu entro.",
+			"opcoes": [
+				{
+					"texto": "Se eu achar a chave, o senhor libera o quadro para a escola?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Arromba o cadeado, ué.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Achando a chave, o quadro é de vocês.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

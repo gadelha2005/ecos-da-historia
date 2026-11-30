@@ -11,3 +11,4 @@ enum Tipo { EMPATIA, FATO, AUTORIDADE, PROVAS }
 @export var exige_prova: String = "" # id da prova necessária (vazio = nenhuma)
 @export var satisfacao: Dictionary = {}
 @export var confianca_lados: Dictionary = {} # [L2] 1979: quanto a opção muda cada lado, ex.: {"comunidade": 5} # [L0] 1973: quanto a opção muda cada grupo, ex.: {"renda": 20}
+@export var tempo: int = 0 # [N3] 1982: quanto tempo do dia a resposta gasta (1 = persuadiu bem, 2 ou 3 = errou)

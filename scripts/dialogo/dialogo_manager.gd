@@ -28,11 +28,12 @@ func _ready() -> void:
 
 
 # Roda uma conversa inteira. Devolve {"pontos", "falhou", "tensao", "satisfacao"}.
+# "tempo" (1982) é o maior campo tempo entre as respostas escolhidas (0 se nenhuma tiver).
 # "satisfacao" soma o campo satisfacao das opções escolhidas (fase 1973), ex.: {"renda": 25}.
 func iniciar(caminho: String) -> Dictionary:
 	var dialogo := DialogoLoader.carregar(caminho)
 	if dialogo == null:
-		return {"pontos": 0, "falhou": true, "tensao": tensao, "satisfacao": {}}
+		return {"pontos": 0, "falhou": true, "tensao": tensao, "satisfacao": {}, "tempo": 0}
 
 	pontos = 0
 	_definir_tensao(tensao_inicial)
@@ -40,6 +41,7 @@ func iniciar(caminho: String) -> Dictionary:
 
 	var falhou := false
 	var satisfacao := {}
+	var tempo := 0
 	var atual: String = dialogo.inicio
 	while atual != "" and dialogo.nos.has(atual):
 		var no: NoDialogo = dialogo.nos[atual]
@@ -54,6 +56,7 @@ func iniciar(caminho: String) -> Dictionary:
 
 		var op: OpcaoDialogo = no.opcoes[indice]
 		pontos += op.peso
+		tempo = maxi(tempo, op.tempo)
 		_definir_confianca(confianca + op.peso * 5)
 		_definir_tensao(tensao + op.tensao_delta)
 		for lado in op.confianca_lados:
@@ -65,7 +68,7 @@ func iniciar(caminho: String) -> Dictionary:
 			break
 		atual = op.destino
 
-	return {"pontos": pontos, "falhou": falhou, "tensao": tensao, "satisfacao": satisfacao}
+	return {"pontos": pontos, "falhou": falhou, "tensao": tensao, "satisfacao": satisfacao, "tempo": tempo}
 
 
 # Lista de {"texto", "tipo", "habilitada"} para o menu (contrato do H1).

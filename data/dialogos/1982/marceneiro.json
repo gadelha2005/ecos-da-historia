@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "O Seu Damião quer ajudar as crianças. Pergunte o que falta, sem mandar.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Marcenaria do Damião, conserto de tudo. Fala, freguês. Essas carteiras chegaram todas rachadas. Eu não trabalho de graça, não.",
+			"opcoes": [
+				{
+					"texto": "O senhor faz um trabalho caprichado. Como posso ajudar para elas ficarem prontas?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "São as carteiras da escola das crianças do bairro. Abre amanhã.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "A escola manda consertar, e é para hoje.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Para as crianças, eu faço. Mas me falta material.",
+			"opcoes": [
+				{
+					"texto": "O que está faltando? Eu vou atrás.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Material o senhor compra, não é?",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Faltam parafusos. Sem eles a carteira não para em pé.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

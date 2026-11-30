@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "A Clarinha é criança: em vez de mandar, proponha uma troca.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Sai da frente que eu estou de bicicleta! Você quer o meu mapa-múndi? É o enfeite mais bonito da minha bicicleta!",
+			"opcoes": [
+				{
+					"texto": "Ele é bonito mesmo. Sabia que ele ia ensinar as crianças da escola nova onde fica cada país?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "Esse mapa é da escola. Caiu do caminhão.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "Me dá esse mapa agora, isso não é seu.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Da escola? Eu vou estudar lá! Mas eu achei, então é meu enfeite...",
+			"opcoes": [
+				{
+					"texto": "Que tal uma troca? Assim você ganha uma coisa e a escola também.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Achado não é roubado, mas devolve, vai.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Uma troca eu topo. Mas tem que ser uma coisa boa.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

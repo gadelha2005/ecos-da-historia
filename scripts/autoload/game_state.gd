@@ -60,6 +60,9 @@ var tensao_fase: int = 0
 var tempo_restante: int = TEMPO_1982
 var itens_escola: Array[String] = []
 var itens_troca: Array[String] = []
+## [N6] Situação de cada estranho de 1982: 0 = ainda não convencido, 1 = convencido
+## (espera o item que pediu), 2 = favor feito.
+var estranhos_1982: Dictionary = {}
 
 
 func _init() -> void:
@@ -161,6 +164,7 @@ func reiniciar_fase(fase: int) -> void:
 			tempo_restante = TEMPO_1982
 			itens_escola.clear()
 			itens_troca.clear()
+			estranhos_1982.clear()
 
 
 ## 1973: soma o que uma conversa mudou na satisfação dos grupos (ex.: {"renda": 20}).

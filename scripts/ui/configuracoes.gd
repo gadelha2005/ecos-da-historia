@@ -1,6 +1,7 @@
 class_name TelaConfiguracoes
 extends Control
-## [F5] Tela de configurações mínimas: volume geral e tela cheia.
+## [F5] Tela de configurações mínimas: volume geral, tela cheia e [N3] relógio da fase 1982
+## (acessibilidade: desligado, a fase 1982 não reinicia por tempo).
 ## É aberta por cima do menu inicial (F1) e do menu de pausa (F4).
 ## Muda na hora e salva sozinha. Fecha com "Voltar" ou Esc.
 
@@ -9,6 +10,7 @@ signal fechada
 @onready var slider_volume: HSlider = %SliderVolume
 @onready var valor_volume: Label = %ValorVolume
 @onready var botao_tela_cheia: Button = %BotaoTelaCheia
+@onready var botao_relogio: Button = %BotaoRelogio
 @onready var botao_voltar: Button = %BotaoVoltar
 
 
@@ -21,6 +23,9 @@ func _ready() -> void:
 
 	slider_volume.value_changed.connect(_on_volume_mudou)
 	botao_tela_cheia.toggled.connect(_on_tela_cheia)
+	botao_relogio.set_pressed_no_signal(Config.relogio_ligado)
+	_atualizar_relogio(Config.relogio_ligado)
+	botao_relogio.toggled.connect(_on_relogio)
 	botao_voltar.pressed.connect(fechar)
 	slider_volume.grab_focus()
 
@@ -43,6 +48,15 @@ func _on_tela_cheia(ligada: bool) -> void:
 
 func _atualizar_tela_cheia(ligada: bool) -> void:
 	botao_tela_cheia.text = "Ligada" if ligada else "Desligada"
+
+
+func _on_relogio(ligado: bool) -> void:
+	Config.relogio_ligado = ligado
+	_atualizar_relogio(ligado)
+
+
+func _atualizar_relogio(ligado: bool) -> void:
+	botao_relogio.text = "Ligado" if ligado else "Desligado"
 
 
 func _atualizar_rotulo(valor: int) -> void:

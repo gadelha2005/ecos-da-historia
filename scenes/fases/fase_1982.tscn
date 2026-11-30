@@ -1,0 +1,684 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fases/fase_1982.gd" id="1_fase"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/comum/portal.tscn" id="3_portal"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/morador.tscn" id="4_morador"]
+[ext_resource type="Script" path="res://scripts/npcs/estranho.gd" id="5_estranho"]
+[ext_resource type="Script" path="res://scripts/npcs/professor_escola.gd" id="6_professor"]
+[ext_resource type="Script" path="res://scripts/fases/fim_fase_1982.gd" id="7_fim"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_dialogo.tscn" id="8_hud"]
+[ext_resource type="Script" path="res://scripts/ui/hud_relogio.gd" id="9_relogio"]
+[ext_resource type="Script" path="res://scripts/fases/agenda_eventos.gd" id="10_agenda"]
+[ext_resource type="PackedScene" path="res://scenes/npcs/seguidor.tscn" id="11_seguidor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/chao_1982.png" id="t_chao_1982"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/escola.png" id="t_escola"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/muro.png" id="t_muro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/portao.png" id="t_portao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/caminhao.png" id="t_caminhao"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/banca_tapioca.png" id="t_banca_tapioca"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/venda.png" id="t_venda"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/atelie.png" id="t_atelie"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/marcenaria.png" id="t_marcenaria"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/tapume.png" id="t_tapume"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/betoneira.png" id="t_betoneira"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/tijolos.png" id="t_tijolos"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/bicicleta.png" id="t_bicicleta"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/poste.png" id="t_poste"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/coqueiro.png" id="t_coqueiro"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fase1982/cajueiro.png" id="t_cajueiro"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/fase1982/morador_coordenadora.tres" id="f_coordenadora"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/fase1982/morador_crianca_1.tres" id="f_crianca_1"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/fase1982/morador_crianca_2.tres" id="f_crianca_2"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/fase1982/morador_crianca_3.tres" id="f_crianca_3"]
+
+[sub_resource type="RectangleShape2D" id="Shape_Borda"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="Shape_BordaV"]
+size = Vector2(16, 400)
+
+[sub_resource type="RectangleShape2D" id="Shape_T_escola"]
+size = Vector2(200, 212)
+
+[sub_resource type="RectangleShape2D" id="Shape_T_obra"]
+size = Vector2(220, 170)
+
+[sub_resource type="RectangleShape2D" id="Shape_T_comercio"]
+size = Vector2(220, 230)
+
+[sub_resource type="RectangleShape2D" id="Shape_T_rua"]
+size = Vector2(200, 188)
+
+[sub_resource type="RectangleShape2D" id="Shape_T_estrada"]
+size = Vector2(220, 400)
+
+[sub_resource type="RectangleShape2D" id="Shape_Escola"]
+size = Vector2(170, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_MuroE0"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_MuroE1"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_MuroD0"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_MuroD1"]
+size = Vector2(64, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Lateral"]
+size = Vector2(6, 56)
+
+[sub_resource type="RectangleShape2D" id="Shape_Portao"]
+size = Vector2(40, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste1"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Tapume"]
+size = Vector2(112, 10)
+
+[sub_resource type="RectangleShape2D" id="Shape_Betoneira"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Tijolos"]
+size = Vector2(32, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro1"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Venda"]
+size = Vector2(80, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_Atelie"]
+size = Vector2(64, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro1"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Cajueiro2"]
+size = Vector2(8, 5)
+
+[sub_resource type="RectangleShape2D" id="Shape_Banca"]
+size = Vector2(40, 8)
+
+[sub_resource type="RectangleShape2D" id="Shape_Poste2"]
+size = Vector2(4, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro2"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Caminhao"]
+size = Vector2(90, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_Marcenaria"]
+size = Vector2(76, 14)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro3"]
+size = Vector2(6, 4)
+
+[sub_resource type="RectangleShape2D" id="Shape_Coqueiro4"]
+size = Vector2(6, 4)
+
+[node name="Fase1982" type="Node2D" node_paths=PackedStringArray("jogador", "hud", "relogio", "professor", "fim", "agenda")]
+y_sort_enabled = true
+script = ExtResource("1_fase")
+jogador = NodePath("Player")
+hud = NodePath("HudDialogo")
+relogio = NodePath("HudRelogio")
+professor = NodePath("Moradores/Professor")
+fim = NodePath("FimFase1982")
+agenda = NodePath("AgendaEventos")
+
+[node name="Chao" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("t_chao_1982")
+centered = false
+
+[node name="Trechos" type="Node2D" parent="."]
+
+[node name="Trecho_escola" type="Area2D" parent="Trechos"]
+position = Vector2(320.0, 106.0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trechos/Trecho_escola"]
+shape = SubResource("Shape_T_escola")
+
+[node name="Trecho_obra" type="Area2D" parent="Trechos"]
+position = Vector2(110.0, 85.0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trechos/Trecho_obra"]
+shape = SubResource("Shape_T_obra")
+
+[node name="Trecho_comercio" type="Area2D" parent="Trechos"]
+position = Vector2(110.0, 285.0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trechos/Trecho_comercio"]
+shape = SubResource("Shape_T_comercio")
+
+[node name="Trecho_rua" type="Area2D" parent="Trechos"]
+position = Vector2(320.0, 306.0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trechos/Trecho_rua"]
+shape = SubResource("Shape_T_rua")
+
+[node name="Trecho_estrada" type="Area2D" parent="Trechos"]
+position = Vector2(530.0, 200.0)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trechos/Trecho_estrada"]
+shape = SubResource("Shape_T_estrada")
+
+[node name="Cenario" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Escola" type="StaticBody2D" parent="Cenario"]
+position = Vector2(320, 118)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Escola"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Escola")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Escola"]
+texture = ExtResource("t_escola")
+centered = false
+offset = Vector2(-88, -84)
+
+[node name="NomeEscola" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 294.0
+offset_top = 70
+offset_right = 502.0
+offset_bottom = 110
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.96, 0.94, 0.86, 1)
+text = "ESCOLA YOLANDA QUEIROZ"
+horizontal_alignment = 1
+
+[node name="MuroE0" type="StaticBody2D" parent="Cenario"]
+position = Vector2(252, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/MuroE0"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MuroE0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/MuroE0"]
+texture = ExtResource("t_muro")
+centered = false
+offset = Vector2(-32, -20)
+
+[node name="MuroE1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(268, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/MuroE1"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MuroE1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/MuroE1"]
+texture = ExtResource("t_muro")
+centered = false
+offset = Vector2(-32, -20)
+
+[node name="MuroD0" type="StaticBody2D" parent="Cenario"]
+position = Vector2(372, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/MuroD0"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MuroD0")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/MuroD0"]
+texture = ExtResource("t_muro")
+centered = false
+offset = Vector2(-32, -20)
+
+[node name="MuroD1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(388, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/MuroD1"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_MuroD1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/MuroD1"]
+texture = ExtResource("t_muro")
+centered = false
+offset = Vector2(-32, -20)
+
+[node name="Laterais" type="StaticBody2D" parent="Cenario"]
+
+[node name="Esq" type="CollisionShape2D" parent="Cenario/Laterais"]
+position = Vector2(224, 124)
+shape = SubResource("Shape_Lateral")
+
+[node name="Dir" type="CollisionShape2D" parent="Cenario/Laterais"]
+position = Vector2(416, 124)
+shape = SubResource("Shape_Lateral")
+
+[node name="Portao" type="StaticBody2D" parent="Cenario"]
+position = Vector2(320, 152)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Portao"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_Portao")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Portao"]
+texture = ExtResource("t_portao")
+centered = false
+offset = Vector2(-20, -28)
+
+[node name="Poste1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(232, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste1"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -56)
+
+[node name="Tapume" type="StaticBody2D" parent="Cenario"]
+position = Vector2(110, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Tapume"]
+position = Vector2(0, -5)
+shape = SubResource("Shape_Tapume")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Tapume"]
+texture = ExtResource("t_tapume")
+centered = false
+offset = Vector2(-56, -40)
+
+[node name="PlacaObra" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 66.0
+offset_top = 46
+offset_right = 226.0
+offset_bottom = 86
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.75, 0.15, 0.1, 1)
+text = "OBRA"
+horizontal_alignment = 1
+
+[node name="Betoneira" type="StaticBody2D" parent="Cenario"]
+position = Vector2(176, 132)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Betoneira"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_Betoneira")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Betoneira"]
+texture = ExtResource("t_betoneira")
+centered = false
+offset = Vector2(-16, -30)
+
+[node name="Tijolos" type="StaticBody2D" parent="Cenario"]
+position = Vector2(40, 134)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Tijolos"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_Tijolos")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Tijolos"]
+texture = ExtResource("t_tijolos")
+centered = false
+offset = Vector2(-18, -22)
+
+[node name="Coqueiro1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(14, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro1"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Venda" type="StaticBody2D" parent="Cenario"]
+position = Vector2(70, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Venda"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Venda")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Venda"]
+texture = ExtResource("t_venda")
+centered = false
+offset = Vector2(-42, -62)
+
+[node name="NomeVenda" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 40.0
+offset_top = 212
+offset_right = 280.0
+offset_bottom = 252
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(0.15, 0.2, 0.4, 1)
+text = "VENDA DO NONATO"
+horizontal_alignment = 1
+
+[node name="Atelie" type="StaticBody2D" parent="Cenario"]
+position = Vector2(172, 262)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Atelie"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Atelie")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Atelie"]
+texture = ExtResource("t_atelie")
+centered = false
+offset = Vector2(-34, -56)
+
+[node name="NomeAtelie" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 148.0
+offset_top = 224
+offset_right = 252.0
+offset_bottom = 264
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.5, 0.2, 0.3, 1)
+text = "COSTURA"
+horizontal_alignment = 1
+
+[node name="Cajueiro1" type="StaticBody2D" parent="Cenario"]
+position = Vector2(28, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro1"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro1")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro1"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Cajueiro2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(196, 384)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Cajueiro2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Cajueiro2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Cajueiro2"]
+texture = ExtResource("t_cajueiro")
+centered = false
+offset = Vector2(-16, -32)
+
+[node name="Banca" type="StaticBody2D" parent="Cenario"]
+position = Vector2(268, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Banca"]
+position = Vector2(0, -4)
+shape = SubResource("Shape_Banca")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Banca"]
+texture = ExtResource("t_banca_tapioca")
+centered = false
+offset = Vector2(-24, -46)
+
+[node name="Bicicleta" type="Sprite2D" parent="Cenario"]
+position = Vector2(400, 316)
+texture = ExtResource("t_bicicleta")
+centered = false
+offset = Vector2(-14, -18)
+
+[node name="Poste2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(410, 238)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Poste2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Poste2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Poste2"]
+texture = ExtResource("t_poste")
+centered = false
+offset = Vector2(-6, -56)
+
+[node name="Coqueiro2" type="StaticBody2D" parent="Cenario"]
+position = Vector2(236, 396)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro2"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro2")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro2"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Caminhao" type="StaticBody2D" parent="Cenario"]
+position = Vector2(566, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Caminhao"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Caminhao")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Caminhao"]
+texture = ExtResource("t_caminhao")
+centered = false
+offset = Vector2(-48, -52)
+
+[node name="Marcenaria" type="StaticBody2D" parent="Cenario"]
+position = Vector2(574, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Marcenaria"]
+position = Vector2(0, -7)
+shape = SubResource("Shape_Marcenaria")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Marcenaria"]
+texture = ExtResource("t_marcenaria")
+centered = false
+offset = Vector2(-40, -60)
+
+[node name="NomeMarcenaria" type="Label" parent="Cenario"]
+z_index = 2
+offset_left = 550.0
+offset_top = 236
+offset_right = 742.0
+offset_bottom = 276
+scale = Vector2(0.25, 0.25)
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.96, 0.9, 0.7, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.1, 0.1, 1)
+theme_override_constants/outline_size = 6
+text = "MARCENARIA"
+horizontal_alignment = 1
+
+[node name="Coqueiro3" type="StaticBody2D" parent="Cenario"]
+position = Vector2(626, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro3"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro3"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Coqueiro4" type="StaticBody2D" parent="Cenario"]
+position = Vector2(630, 72)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cenario/Coqueiro4"]
+position = Vector2(0, -2)
+shape = SubResource("Shape_Coqueiro4")
+
+[node name="Sprite2D" type="Sprite2D" parent="Cenario/Coqueiro4"]
+texture = ExtResource("t_coqueiro")
+centered = false
+offset = Vector2(-16, -64)
+
+[node name="Bordas" type="StaticBody2D" parent="."]
+
+[node name="Cima" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(320, -8)
+shape = SubResource("Shape_Borda")
+
+[node name="Baixo" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(320, 408)
+shape = SubResource("Shape_Borda")
+
+[node name="Esquerda" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(-8, 200)
+shape = SubResource("Shape_BordaV")
+
+[node name="Direita" type="CollisionShape2D" parent="Bordas"]
+position = Vector2(648, 200)
+shape = SubResource("Shape_BordaV")
+
+[node name="Spawns" type="Node2D" parent="."]
+
+[node name="Spawn_Inicio" type="Marker2D" parent="Spawns" groups=["spawn"]]
+position = Vector2(320, 196)
+
+[node name="PortaEscola" type="Marker2D" parent="."]
+position = Vector2(320, 128)
+
+[node name="Moradores" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Professor" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(352, 176)
+script = ExtResource("6_professor")
+fase = 3
+morador_id = "professor_escola"
+mostrar_nome = true
+
+[node name="Coordenadora" type="AnimatedSprite2D" parent="Moradores"]
+position = Vector2(374, 174)
+sprite_frames = ExtResource("f_coordenadora")
+animation = &"idle_baixo"
+offset = Vector2(0, -16)
+
+[node name="Estranho_motorista" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(532, 150)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "motorista"
+dialogo = "res://data/dialogos/1982/motorista.json"
+mostrar_nome = true
+
+[node name="Estranho_vendedora" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(270, 326)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "vendedora"
+dialogo = "res://data/dialogos/1982/vendedora.json"
+mostrar_nome = true
+
+[node name="Estranho_pedreiro" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(64, 150)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "pedreiro"
+dialogo = "res://data/dialogos/1982/pedreiro.json"
+mostrar_nome = true
+
+[node name="Estranho_menina" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(380, 322)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "menina"
+dialogo = "res://data/dialogos/1982/menina.json"
+mostrar_nome = true
+
+[node name="Estranho_costureira" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(172, 288)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "costureira"
+dialogo = "res://data/dialogos/1982/costureira.json"
+mostrar_nome = true
+
+[node name="Estranho_marceneiro" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(552, 326)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "marceneiro"
+dialogo = "res://data/dialogos/1982/marceneiro.json"
+mostrar_nome = true
+
+[node name="Estranho_dono_venda" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(72, 288)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "dono_venda"
+dialogo = "res://data/dialogos/1982/dono_venda.json"
+mostrar_nome = true
+
+[node name="Estranho_vigia" parent="Moradores" instance=ExtResource("4_morador")]
+position = Vector2(136, 90)
+script = ExtResource("5_estranho")
+fase = 3
+morador_id = "vigia"
+dialogo = "res://data/dialogos/1982/vigia.json"
+mostrar_nome = true
+
+[node name="Criancas" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Crianca1" parent="Criancas" instance=ExtResource("11_seguidor")]
+visible = false
+position = Vector2(240, 204)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+frames = ExtResource("f_crianca_1")
+
+[node name="Crianca2" parent="Criancas" instance=ExtResource("11_seguidor")]
+visible = false
+position = Vector2(262, 208)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+frames = ExtResource("f_crianca_2")
+
+[node name="Crianca3" parent="Criancas" instance=ExtResource("11_seguidor")]
+visible = false
+position = Vector2(284, 204)
+collision_layer = 0
+area = Rect2i(0, 0, 640, 400)
+frames = ExtResource("f_crianca_3")
+
+[node name="FimFase1982" type="Node" parent="." node_paths=PackedStringArray("portao", "criancas", "porta_escola")]
+script = ExtResource("7_fim")
+portao = NodePath("../Cenario/Portao")
+criancas = [NodePath("../Criancas/Crianca1"), NodePath("../Criancas/Crianca2"), NodePath("../Criancas/Crianca3")]
+porta_escola = NodePath("../PortaEscola")
+
+[node name="AgendaEventos" type="Node" parent="."]
+script = ExtResource("10_agenda")
+iniciar_sozinho = false
+
+[node name="HudDialogo" parent="." instance=ExtResource("8_hud")]
+
+[node name="HudRelogio" type="CanvasLayer" parent="."]
+script = ExtResource("9_relogio")
+
+[node name="PortalVolta" parent="." instance=ExtResource("3_portal")]
+position = Vector2(320, 386)
+cena_destino = "res://scenes/hub/hub.tscn"
+spawn_destino = "Spawn_Portal1982"
+sempre_aberto = true
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(320, 196)

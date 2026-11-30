@@ -1,0 +1,14 @@
+{
+	"fechamento": [
+		{ "falante": "Professor Edmar", "texto": "Bem-vindos, bem-vindas! Esta escola é de vocês." },
+		{ "falante": "Coordenadora da Fundação", "texto": "Livros, quadro, carteiras, mapa e uniforme: chegou quase tudo, e chegou porque um bairro inteiro ajudou." },
+		{ "falante": "Clarinha", "texto": "Olha, professor, o mapa da minha bicicleta está na parede da sala!" },
+		{ "falante": "ECO", "texto": "{nome}, uma chave dourada com cabeça de livro e capelo. O eco de 1982 está seguro. É a última." }
+	],
+	"chave": "Você recebeu a Chave da Educação!",
+	"saber": {
+		"titulo": "Você sabia?",
+		"subtitulo": "Escola Yolanda Queiroz, 1982",
+		"texto": "A Escola Yolanda Queiroz foi fundada em 2 de junho de 1982 pela Fundação Edson Queiroz. É gratuita para crianças dos bairros vizinhos e serve de campo de estágio para alunos da universidade. Os personagens deste capítulo são fictícios."
+	}
+}

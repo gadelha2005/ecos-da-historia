@@ -57,6 +57,7 @@ static func _criar_no(item: Dictionary) -> NoDialogo:
 		var lados: Variant = o.get("confianca_lados", {})
 		if lados is Dictionary:
 			op.confianca_lados = lados
+		op.tempo = int(o.get("tempo", 0))
 		no.opcoes.append(op)
 	return no
 

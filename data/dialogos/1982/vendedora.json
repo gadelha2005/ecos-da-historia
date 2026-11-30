@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "A Dona Fátima não pode largar a banca. Ofereça ajuda antes de pedir.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Tapioca de coco, tapioca de queijo! Vai uma? Hoje não posso sair da banca nem um minuto. Se a fila some, eu perco o dia.",
+			"opcoes": [
+				{
+					"texto": "A senhora não precisa sair. Só queria saber se viu passar umas caixas da escola.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "As caixas da escola nova sumiram. Quem passa por aqui sempre vê tudo.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "A senhora tem obrigação de ajudar a escola do bairro.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Vi o caminhão, vi sim. Mas eu também estou precisando de uma ajuda.",
+			"opcoes": [
+				{
+					"texto": "Se eu puder ajudar a senhora, ajudo. O que precisa?",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Ajudo depois, primeiro me diga das caixas.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Gente boa. Então vamos fazer assim.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

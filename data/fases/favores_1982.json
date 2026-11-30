@@ -1,0 +1,74 @@
+{
+	"tempo_total": 24,
+	"meta_itens": 4,
+	"inicio": "escola",
+	"trechos": {
+		"escola": "Portão da escola",
+		"obra": "Obra vizinha",
+		"estrada": "Estrada do caminhão",
+		"rua": "Rua da tapioca",
+		"comercio": "Venda e ateliê"
+	},
+	"ligacoes": [
+		["escola", "obra", 1],
+		["escola", "estrada", 1],
+		["escola", "rua", 1],
+		["obra", "comercio", 1],
+		["rua", "comercio", 1],
+		["rua", "estrada", 1]
+	],
+	"itens": {
+		"livros": { "nome": "Caixas de livros", "escola": true },
+		"quadro": { "nome": "Quadro-negro", "escola": true },
+		"carteiras": { "nome": "Carteiras", "escola": true },
+		"mapa": { "nome": "Mapa-múndi", "escola": true },
+		"uniformes": { "nome": "Uniformes", "escola": true },
+		"recado": { "nome": "Recado do motorista", "escola": false },
+		"pacote": { "nome": "Pacote da Dona Fátima", "escola": false },
+		"parafusos": { "nome": "Parafusos", "escola": false },
+		"botoes": { "nome": "Botões", "escola": false },
+		"chave_portao": { "nome": "Chave do portão", "escola": false }
+	},
+	"estranhos": {
+		"motorista": {
+			"trecho": "estrada", "depois_de": [], "pede": "", "entrega": ["recado"], "custo_favor": 0,
+			"fala_entrega": "Deixei as caixas pelo caminho, umas na venda do Seu Nonato. Leve este recado para ele: diga que pode entregar tudo para a escola."
+		},
+		"vendedora": {
+			"trecho": "rua", "depois_de": [], "pede": "", "entrega": ["pacote"], "custo_favor": 0,
+			"fala_entrega": "Então me ajuda: leve este pacote para a Clarinha, a menina da bicicleta. Ela anda por aqui pela rua."
+		},
+		"pedreiro": {
+			"trecho": "obra", "depois_de": [], "pede": "", "entrega": ["parafusos"], "custo_favor": 2,
+			"fala_entrega": "Me ajuda a carregar esses tijolos e os parafusos que sobraram são seus. O marceneiro vive pedindo."
+		},
+		"dono_venda": {
+			"trecho": "comercio", "depois_de": ["motorista"], "pede": "recado", "entrega": ["livros", "botoes"], "custo_favor": 0,
+			"fala_pede": "O motorista deixou umas caixas aqui, mas só entrego com o recado dele.",
+			"fala_entrega": "Recado do Valdir, então está certo. As caixas de livros são da escola. E leve estes botões para a Dona Zuleide. Ah, avise o vigia da obra que o portão vai abrir amanhã."
+		},
+		"vigia": {
+			"trecho": "obra", "depois_de": ["dono_venda"], "pede": "chave_portao", "entrega": ["quadro"], "custo_favor": 0,
+			"fala_pede": "O quadro-negro está aqui dentro, mas perdi a chave do portão. Sem ela, não sai nada.",
+			"fala_entrega": "A minha chave! Onde estava? Pode levar o quadro-negro, e obrigado pelo aviso do Seu Nonato."
+		},
+		"menina": {
+			"trecho": "rua", "depois_de": ["vendedora"], "pede": "pacote", "entrega": ["mapa", "chave_portao"], "custo_favor": 0,
+			"fala_pede": "Esse mapa-múndi é o enfeite da minha bicicleta. Só troco se a Dona Fátima mandar o meu pacote.",
+			"fala_entrega": "Meu pacote! Pode levar o mapa-múndi. E achei esta chave caída perto da obra, deve ser de alguém de lá."
+		},
+		"costureira": {
+			"trecho": "comercio", "depois_de": ["vendedora"], "pede": "botoes", "entrega": ["uniformes"], "custo_favor": 0,
+			"fala_pede": "Os uniformes das crianças estão prontos, só faltam os botões. A venda do Seu Nonato tem.",
+			"fala_entrega": "Botões! Em um instante eu prego. Pronto: uniformes para as crianças estrearem amanhã."
+		},
+		"marceneiro": {
+			"trecho": "estrada", "depois_de": ["motorista"], "pede": "parafusos", "entrega": ["carteiras"], "custo_favor": 0,
+			"fala_pede": "As carteiras chegaram quebradas do caminhão. Conserto, mas preciso de parafusos. O pedreiro da obra tem.",
+			"fala_entrega": "Com estes parafusos fica firme. Pode levar as carteiras, estão novinhas de novo."
+		}
+	},
+	"dicas": {
+		"tempo": "O dia acabou antes de juntar o material. Agora você sabe quem pede o quê: pense na ordem antes de sair andando, e convença com calma para não perder tempo."
+	}
+}

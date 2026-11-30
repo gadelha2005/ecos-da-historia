@@ -1,0 +1,64 @@
+{
+	"inicio": "n1",
+	"dica": "O Seu Valdir está com pressa. Mostre que você não quer atrasar o dia dele.",
+	"nos": [
+		{
+			"id": "n1",
+			"fala": "Ô, cuidado aí que o caminhão vai sair! Tenho mais três entregas hoje. Eu sei que vocês querem as caixas da escola, mas o caminhão quebrou no caminho e eu fui largando carga onde deu. Não vou voltar atrás de nada.",
+			"opcoes": [
+				{
+					"texto": "Que dia difícil, hein? Não quero atrasar o senhor. Só preciso saber onde ficaram as caixas.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n2"
+				},
+				{
+					"texto": "Amanhã a escola abre para as crianças daqui do bairro. Sem as caixas, não tem aula.",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 0,
+					"tempo": 2,
+					"destino": "n2"
+				},
+				{
+					"texto": "Isso é responsabilidade sua. Vai ter que resolver agora.",
+					"tipo": "autoridade",
+					"peso": 0,
+					"tensao": 100,
+					"tempo": 2,
+					"destino": "n2"
+				}
+			]
+		},
+		{
+			"id": "n2",
+			"fala": "Hum. Meu neto vai estudar nessa escola. Mas eu não tenho tempo de rodar o bairro inteiro.",
+			"opcoes": [
+				{
+					"texto": "Não precisa rodar. Me diga onde deixou, que eu mesmo busco.",
+					"tipo": "empatia",
+					"peso": 3,
+					"tensao": 0,
+					"tempo": 1,
+					"destino": "n3"
+				},
+				{
+					"texto": "Mas o senhor que perdeu as caixas, não é?",
+					"tipo": "fato",
+					"peso": 2,
+					"tensao": 20,
+					"tempo": 3,
+					"destino": "n3"
+				}
+			]
+		},
+		{
+			"id": "n3",
+			"fala": "Está certo. Escute com atenção, que eu falo uma vez só.",
+			"final": true,
+			"opcoes": []
+		}
+	]
+}

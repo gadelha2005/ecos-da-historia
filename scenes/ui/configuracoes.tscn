@@ -85,6 +85,22 @@ layout_mode = 2
 toggle_mode = true
 text = "Desligada"
 
+[node name="LinhaRelogio" type="HBoxContainer" parent="Centro/Painel/Coluna"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Rotulo" type="Label" parent="Centro/Painel/Coluna/LinhaRelogio"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+text = "Relógio (1982)"
+
+[node name="BotaoRelogio" type="Button" parent="Centro/Painel/Coluna/LinhaRelogio"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 72)
+layout_mode = 2
+toggle_mode = true
+text = "Ligado"
+
 [node name="BotaoVoltar" type="Button" parent="Centro/Painel/Coluna"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 80)

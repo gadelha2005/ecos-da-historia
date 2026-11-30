@@ -6,6 +6,7 @@ const CAMINHO: String = "user://configuracoes.cfg"
 
 var volume: int = 80          # 0 a 100 (volume geral, barramento Master)
 var tela_cheia: bool = false
+var relogio_ligado: bool = true  # [N3] desligado: a fase 1982 não reinicia por tempo
 
 
 func _ready() -> void:
@@ -19,12 +20,14 @@ func carregar() -> void:
 		return  # primeira vez abrindo o jogo: fica com os valores padrão
 	volume = clampi(int(arquivo.get_value("audio", "volume", volume)), 0, 100)
 	tela_cheia = bool(arquivo.get_value("video", "tela_cheia", tela_cheia))
+	relogio_ligado = bool(arquivo.get_value("jogo", "relogio_ligado", relogio_ligado))
 
 
 func salvar() -> void:
 	var arquivo := ConfigFile.new()
 	arquivo.set_value("audio", "volume", volume)
 	arquivo.set_value("video", "tela_cheia", tela_cheia)
+	arquivo.set_value("jogo", "relogio_ligado", relogio_ligado)
 	arquivo.save(CAMINHO)
 
 
