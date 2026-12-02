@@ -1,7 +1,7 @@
 {
 	"max_propostas": 4,
 	"min_propostas": 2,
-	"confianca_minima": 65,
+	"confianca_minima": 60,
 	"propostas": [
 		{ "id": "lagoa", "texto": "Preservar a lagoa e parte da mata", "comunidade": 12, "empreendimento": -4, "tensao": 0 },
 		{ "id": "casas", "texto": "Regularizar as casas da comunidade", "comunidade": 10, "empreendimento": 2, "tensao": 0 },
