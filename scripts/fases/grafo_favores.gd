@@ -77,9 +77,10 @@ func disponiveis(convencidos: Array, feitos: Array) -> Array:
 
 
 ## Rota mais rápida até juntar `meta` itens da escola, saindo de `inicio`.
-## Devolve {"custo": int, "rota": Array[String] com os estranhos na ordem, "itens": Array}.
-## custo = -1 se não houver rota.
-func rota_mais_rapida(meta: int = -1) -> Dictionary:
+## mascara_inicial: favores já feitos (ver mascara_de), para calcular a partir de um ponto
+## de retorno no meio do dia. Devolve {"custo": int, "rota": Array[String] com os estranhos
+## na ordem, "itens": Array}. custo = -1 se não houver rota.
+func rota_mais_rapida(meta: int = -1, mascara_inicial: int = 0) -> Dictionary:
 	if meta < 0:
 		meta = int(dados.get("meta_itens", 4))
 	var inicio: String = dados.get("inicio", "escola")
@@ -87,9 +88,9 @@ func rota_mais_rapida(meta: int = -1) -> Dictionary:
 	var melhor := {}     # chave "trecho|mascara" -> custo
 	var anterior := {}   # chave -> [chave anterior, estranho]
 	var heap: Array = []
-	var chave0 := "%s|0" % inicio
+	var chave0 := "%s|%d" % [inicio, mascara_inicial]
 	melhor[chave0] = 0
-	_empurrar(heap, [0, inicio, 0])
+	_empurrar(heap, [0, inicio, mascara_inicial])
 	while not heap.is_empty():
 		var topo: Array = _tirar(heap)
 		var custo: int = topo[0]
@@ -120,6 +121,15 @@ func rota_mais_rapida(meta: int = -1) -> Dictionary:
 				anterior[nova_chave] = [chave, id]
 				_empurrar(heap, [novo_custo, trecho, mascara | (1 << i)])
 	return {"custo": -1, "rota": [], "itens": []}
+
+
+## Máscara de bits dos estranhos que já fizeram o favor.
+func mascara_de(feitos: Array) -> int:
+	var mascara := 0
+	for i in ids.size():
+		if ids[i] in feitos:
+			mascara |= 1 << i
+	return mascara
 
 
 # ---------- internos ----------

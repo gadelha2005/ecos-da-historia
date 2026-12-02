@@ -130,13 +130,40 @@ func _conversar() -> void:
 	if not ResourceLoader.exists(dialogo):
 		print("Ainda não existe: ", dialogo)
 		return
+	var ponto_retorno := _guardar_ponto_retorno()
 	var resultado: Dictionary = await DialogoManager.iniciar(dialogo)
 	if resultado.get("falhou", false) and DialogoManager.tensao >= DialogoManager.LIMITE_TENSAO:
 		await _tensao_estourou()
 	var aprovado := AvaliadorConversa.avaliar(morador_id, dialogo, resultado, fase)
 	Audio.tocar_efeito("acerto" if aprovado else "erro")
+	if not aprovado and not AvaliadorConversa.reiniciou_fase:
+		# ponto de retorno: tudo volta a como estava antes desta conversa
+		_voltar_ao_ponto(ponto_retorno)
+		await _eco([
+			"Não deu certo dessa vez, mas o que já conquistamos continua valendo.",
+			"Fale com %s de novo. Dica: %s" % [nome_de(morador_id), GameState.dicas.get(morador_id, AvaliadorConversa.DICA_PADRAO)],
+		])
 	get_tree().call_group("moradores", "atualizar_indicador")
 	conversa_terminou.emit(morador_id, aprovado)
+
+
+## O que uma conversa pode mudar no estado da fase (1979: confiança dos lados e tensão).
+func _guardar_ponto_retorno() -> Dictionary:
+	return {
+		"confianca_lado": GameState.confianca_lado.duplicate(),
+		"tensao_fase": GameState.tensao_fase,
+		"tensao_inicial": DialogoManager.tensao_inicial,
+	}
+
+
+func _voltar_ao_ponto(ponto: Dictionary) -> void:
+	GameState.confianca_lado = ponto["confianca_lado"]
+	for lado in GameState.confianca_lado:
+		DialogoManager.confianca_lado_mudou.emit(lado, int(GameState.confianca_lado[lado]))
+	if fase == GameState.FASE_1979:  # só em 1979 a tensão passa de uma conversa para a outra
+		GameState.tensao_fase = ponto["tensao_fase"]
+		DialogoManager.tensao_inicial = ponto["tensao_inicial"]
+	DialogoManager.tensao_mudou.emit(DialogoManager.tensao_inicial)
 
 
 ## A tensão chegou ao máximo: o morador encerra a conversa irritado e o ECO explica.

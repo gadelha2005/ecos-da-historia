@@ -6,6 +6,9 @@ const DICA_PADRAO: String = "Ouça a objeção com calma antes de responder. Ten
 
 # Os testes trocam isto para não recarregar a cena de verdade.
 static var ao_reiniciar: Callable = Callable()
+## A última reprovação reiniciou a fase inteira? Só acontece com a tensão no máximo.
+## Nas outras reprovações o jogador volta para antes da conversa (ponto de retorno).
+static var reiniciou_fase: bool = false
 
 
 # resultado = o Dictionary que o DialogoManager.iniciar() devolve.
@@ -26,6 +29,7 @@ static func avaliar(morador_id: String, caminho: String, resultado: Dictionary, 
 	print("[%s] S=%d nota=%.1f falhou=%s -> %s" % [
 		morador_id, resultado["pontos"], nota, resultado["falhou"], "APROVADO" if aprovado else "REPROVADO"])
 
+	reiniciou_fase = false
 	if aprovado:
 		GameState.concluir_npc(fase, morador_id)
 		GameState.somar_satisfacao(resultado.get("satisfacao", {}))
@@ -33,8 +37,14 @@ static func avaliar(morador_id: String, caminho: String, resultado: Dictionary, 
 
 	var dica := dialogo.dica if dialogo.dica != "" else DICA_PADRAO
 	GameState.guardar_dica(morador_id, dica)
-	GameState.reiniciar_fase(fase)
-	_reiniciar_cena()
+	reiniciou_fase = bool(resultado["falhou"])
+	if reiniciou_fase:
+		# tensão no máximo: a fase volta do começo
+		GameState.reiniciar_fase(fase)
+		_reiniciar_cena()
+	else:
+		# nota baixa: só esta conversa volta; o progresso da fase fica
+		GameState.tentativas[fase] += 1
 	return false
 
 

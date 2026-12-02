@@ -69,6 +69,25 @@ static func avaliar(espacos_plano: Dictionary, satisfacoes: Dictionary, r: Dicti
 	return {"aprovado": motivo == "", "c": c, "motivo": motivo, "finais": finais}
 
 
+## [N2.R] Existe algum plano aprovado com estas satisfações? Usado para decidir se a planta
+## pode ser refeita (ponto de retorno) ou se é preciso refazer as conversas.
+static func existe_plano(satisfacoes: Dictionary, r: Dictionary) -> bool:
+	return _busca_plano(r.get("grupos", []), 0, int(r.get("pontos_total", 10)), {}, satisfacoes, r)
+
+
+static func _busca_plano(grupos: Array, i: int, resto: int, plano: Dictionary, satisfacoes: Dictionary, r: Dictionary) -> bool:
+	if i == grupos.size() - 1:
+		var final := plano.duplicate()
+		final[grupos[i]] = resto
+		return avaliar(final, satisfacoes, r)["aprovado"]
+	for esp in resto + 1:
+		var parcial := plano.duplicate()
+		parcial[grupos[i]] = esp
+		if _busca_plano(grupos, i + 1, resto - esp, parcial, satisfacoes, r):
+			return true
+	return false
+
+
 func _ready() -> void:
 	layer = 80
 	regras = carregar_regras()

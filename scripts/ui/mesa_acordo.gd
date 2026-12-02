@@ -71,6 +71,24 @@ static func avaliar(ids: Array, confianca: Dictionary, tensao_base: int, r: Dict
 	return {"aprovado": motivo == "", "c": c, "motivo": motivo, "finais": finais, "tensao": tensao}
 
 
+## [N3.R] Existe algum acordo aprovado com esta confiança e tensão? Usado para decidir se a
+## mesa pode ser refeita (ponto de retorno) ou se é preciso refazer as conversas.
+static func existe_acordo(confianca: Dictionary, tensao_base: int, r: Dictionary) -> bool:
+	var ids: Array = []
+	for p in r.get("propostas", []):
+		ids.append(p["id"])
+	return _busca_acordo(ids, 0, [], confianca, tensao_base, r)
+
+
+static func _busca_acordo(ids: Array, i: int, escolha: Array, confianca: Dictionary, tensao_base: int, r: Dictionary) -> bool:
+	if escolha.size() >= int(r.get("min_propostas", 2)) and avaliar(escolha, confianca, tensao_base, r)["aprovado"]:
+		return true
+	if i >= ids.size() or escolha.size() >= int(r.get("max_propostas", 4)):
+		return false
+	return _busca_acordo(ids, i + 1, escolha + [ids[i]], confianca, tensao_base, r) \
+		or _busca_acordo(ids, i + 1, escolha, confianca, tensao_base, r)
+
+
 func _ready() -> void:
 	layer = 80
 	regras = carregar_regras()

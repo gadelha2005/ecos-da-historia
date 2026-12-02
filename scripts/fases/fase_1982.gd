@@ -5,7 +5,8 @@ extends CenaJogavel
 ## abertura da escola com a Chave da Educação (N9).
 ## Tempo: entrar num trecho novo do mapa custa 1; conversa custa 1 (bem feita) a 3;
 ## favor pode custar mais (ex.: carregar tijolos). Com 4 dos 5 itens, o Professor abre a escola.
-## Se o dia acaba antes (N4.R), a fase reinicia com uma dica do ECO.
+## Se o dia acaba antes (N4.R), o dia volta ao último ponto de retorno (logo depois de um
+## favor) de onde ainda dá para juntar os itens a tempo. Se nenhum servir, o dia recomeça.
 
 const LIMITES_MAPA: Rect2i = Rect2i(0, 0, 640, 400)
 const CENA_FASE: String = "res://scenes/fases/fase_1982.tscn"
@@ -52,6 +53,8 @@ func _ready() -> void:
 			no.favor_feito.connect(func(_id: String) -> void: relogio.atualizar())
 			no.atualizar_indicador()
 	professor.grafo = grafo
+	if not GameState.estranhos_1982.is_empty():
+		professor.apresentou = true  # voltou a um ponto de retorno: o Professor já explicou tudo
 	professor.escola_pronta.connect(_abrir_escola)
 	professor.atualizar_indicador()
 	relogio.grafo = grafo
@@ -79,6 +82,11 @@ func gastar(quantidade: int) -> void:
 	relogio.atualizar()
 	if GameState.tempo_restante <= 0 and Config.relogio_ligado:
 		_dia_acabou = true
+
+
+func _on_favor_feito(id: String) -> void:
+	relogio.atualizar()
+	GameState.guardar_ponto_1982(id)
 
 
 func _on_trecho(corpo: Node2D, trecho: String) -> void:
@@ -121,7 +129,8 @@ func _abertura() -> void:
 		jogador.pode_mover = true
 
 
-## [N4.R] O relógio estourou. Com 4 itens a escola abre mesmo assim; senão, a fase reinicia.
+## [N4.R] O relógio estourou. Com 4 itens a escola abre mesmo assim; senão, volta ao
+## último ponto de retorno que ainda dá certo (ou ao começo do dia, se nenhum der).
 func _fim_do_dia() -> void:
 	_dia_acabou = false
 	if GameState.itens_escola.size() >= int(grafo.dados.get("meta_itens", 4)):
@@ -132,9 +141,32 @@ func _fim_do_dia() -> void:
 	var mensagem := get_node_or_null("/root/Mensagem")
 	if mensagem:
 		await mensagem.mostrar(["O sol se pôs e o material não chegou. A inauguração vai ter que ser adiada..."], Morador.nome_de("professor_escola"))
-	_dica_reinicio = str(grafo.dados.get("dicas", {}).get("tempo", ""))
-	GameState.reiniciar_fase(GameState.FASE_1982)
+	var dica := str(grafo.dados.get("dicas", {}).get("tempo", ""))
+	var ponto := ponto_de_retorno()
+	if ponto >= 0:
+		var depois_de := Morador.nome_de(str(GameState.pontos_retorno_1982[ponto]["motivo"]))
+		GameState.voltar_ponto_1982(ponto)
+		_dica_reinicio = "Voltei o relógio para logo depois do favor de %s. Os itens que você já tinha continuam com você. %s" % [depois_de, dica]
+	else:
+		_dica_reinicio = dica
+		GameState.reiniciar_fase(GameState.FASE_1982)
 	SceneManager.trocar_cena(CENA_FASE, "Spawn_Inicio")
+
+
+## Índice do último ponto de retorno de onde ainda dá para juntar os itens no tempo que
+## sobrava (Dijkstra do grafo de favores, saindo da escola), ou -1 se nenhum servir.
+func ponto_de_retorno() -> int:
+	var meta := int(grafo.dados.get("meta_itens", 4))
+	for i in range(GameState.pontos_retorno_1982.size() - 1, -1, -1):
+		var ponto: Dictionary = GameState.pontos_retorno_1982[i]
+		var feitos: Array = []
+		for id in ponto["estranhos_1982"]:
+			if int(ponto["estranhos_1982"][id]) == Estranho.FEITO:
+				feitos.append(id)
+		var rota := grafo.rota_mais_rapida(meta, grafo.mascara_de(feitos))
+		if rota["custo"] >= 0 and rota["custo"] <= int(ponto["tempo_restante"]):
+			return i
+	return -1
 
 
 ## [N9] Com 4 ou mais itens, os portões abrem.

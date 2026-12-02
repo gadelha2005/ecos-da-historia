@@ -80,8 +80,8 @@ func _on_conversa_terminou(morador_id: String, aprovado: bool) -> void:
 	if aprovado:
 		_ultimo_reprovado = ""
 		_mandar_enfermeiro()
-	else:
-		_ultimo_reprovado = morador_id
+	elif AvaliadorConversa.reiniciou_fase:
+		_ultimo_reprovado = morador_id  # só a tensão no máximo recarrega a fase
 
 
 ## [I5] O boato deixa o povoado mais desconfiado: as próximas conversas começam com tensão.

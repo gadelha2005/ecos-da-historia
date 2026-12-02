@@ -14,6 +14,8 @@ const FALA_INTRO: Array[String] = [
 	"Pelo campus há amostras de cultura. Elas liberam respostas novas nas conversas.",
 ]
 
+const FALA_PLANTA_REFAZER: String = "Assim a Mostra fica pobre. Pense melhor na divisão e fale comigo quando quiser refazer a planta."
+
 ## Mostra a intro do ECO só na primeira entrada (sobrevive ao reinício da cena).
 static var _intro_mostrada: bool = false
 ## Dica que o ECO repete depois de um reinício (conversa reprovada ou planta recusada).
@@ -59,12 +61,13 @@ func _abertura() -> void:
 
 
 func _on_conversa_terminou(morador_id: String, aprovado: bool) -> void:
-	if not aprovado:
+	if not aprovado and AvaliadorConversa.reiniciou_fase:
 		var dica: String = str(GameState.dicas.get(morador_id, ""))
 		_dica_reinicio = "Sobre %s: %s" % [Morador.nome_de(morador_id), dica] if dica != "" else ""
 
 
-## [M5] A comissão pede a planta final. Sucesso → fim (M8); senão reinício N2.R.
+## [M5] A comissão pede a planta final. Sucesso → fim (M8); senão o jogador refaz só a planta
+## (as conversas continuam valendo), a não ser que nenhum plano possa dar certo.
 func _abrir_planta() -> void:
 	jogador.pode_mover = false
 	var planta: PlantaMostra = load(CENA_PLANTA).instantiate()
@@ -75,9 +78,22 @@ func _abrir_planta() -> void:
 		return
 
 	var mensagem := get_node_or_null("/root/Mensagem")
+	var dica := str(resultado.get("dica", ""))
+	if PlantaMostra.existe_plano(GameState.satisfacao_grupos, PlantaMostra.carregar_regras()):
+		# ponto de retorno: as conversas ficam valendo, só a planta é refeita
+		GameState.tentativas[GameState.FASE_1973] += 1
+		if mensagem:
+			await mensagem.mostrar([FALA_PLANTA_REFAZER], "Comissão da Mostra")
+			if dica != "":
+				await mensagem.eco([dica])
+		if is_instance_valid(jogador):
+			jogador.pode_mover = true
+		return
+
+	# nem o melhor plano agrada: é preciso conversar de novo com os grupos
 	if mensagem:
 		await mensagem.mostrar(["Assim a Mostra fica pobre. Vamos refazer o plano desde o começo do dia."], "Comissão da Mostra")
-	_dica_reinicio = str(resultado.get("dica", ""))
+	_dica_reinicio = dica
 	GameState.reiniciar_fase(GameState.FASE_1973)
 	SceneManager.trocar_cena(CENA_FASE, "Spawn_Inicio")
 

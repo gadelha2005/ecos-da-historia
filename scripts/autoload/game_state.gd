@@ -64,6 +64,9 @@ var itens_troca: Array[String] = []
 ## [N6] Situação de cada estranho de 1982: 0 = ainda não convencido, 1 = convencido
 ## (espera o item que pediu), 2 = favor feito.
 var estranhos_1982: Dictionary = {}
+## Pontos de retorno de 1982: uma foto do dia logo depois de cada favor feito. Se o dia
+## acabar, a fase volta para a última foto de onde ainda dá para juntar os itens a tempo.
+var pontos_retorno_1982: Array[Dictionary] = []
 
 
 func _init() -> void:
@@ -167,6 +170,28 @@ func reiniciar_fase(fase: int) -> void:
 			itens_escola.clear()
 			itens_troca.clear()
 			estranhos_1982.clear()
+
+
+## 1982: guarda o estado do dia como ponto de retorno (chamado depois de cada favor).
+func guardar_ponto_1982(motivo: String) -> void:
+	pontos_retorno_1982.append({
+		"motivo": motivo,
+		"tempo_restante": tempo_restante,
+		"itens_escola": itens_escola.duplicate(),
+		"itens_troca": itens_troca.duplicate(),
+		"estranhos_1982": estranhos_1982.duplicate(),
+	})
+
+
+## 1982: volta o dia para o ponto de retorno de índice i (os pontos depois dele somem).
+func voltar_ponto_1982(i: int) -> void:
+	var ponto: Dictionary = pontos_retorno_1982[i]
+	tempo_restante = int(ponto["tempo_restante"])
+	itens_escola.assign(ponto["itens_escola"])
+	itens_troca.assign(ponto["itens_troca"])
+	estranhos_1982 = (ponto["estranhos_1982"] as Dictionary).duplicate()
+	pontos_retorno_1982.resize(i + 1)
+	tentativas[FASE_1982] += 1
 
 
 ## 1973: soma o que uma conversa mudou na satisfação dos grupos (ex.: {"renda": 20}).

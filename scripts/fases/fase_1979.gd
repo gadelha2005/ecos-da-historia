@@ -18,6 +18,7 @@ const FALA_INTRO_2: Array[String] = [
 	"A disputa de terras está prestes a virar confronto. Procure o professor de Direito, embaixo da árvore grande.",
 	"Junte as provas pelo mapa: cada uma pesa para um lado. E cuidado: aqui a tensão passa de uma conversa para a outra.",
 ]
+const FALA_MESA_REFAZER: String = "Um dos lados saiu da mesa insatisfeito. Ainda dá para chegar a um acordo: fale comigo quando quiser tentar de novo."
 const FALA_ROMPEU: String = "As máquinas voltaram a ligar e a negociação rompeu. Ninguém quer mais sentar à mesa."
 
 static var _intro_mostrada: bool = false
@@ -81,6 +82,8 @@ func _on_conversa_terminou(morador_id: String, aprovado: bool) -> void:
 	if aprovado:
 		maquinas.adiar()
 		return
+	if not AvaliadorConversa.reiniciou_fase:
+		return  # nota baixa: o jogador só refaz esta conversa
 	var dica: String = str(GameState.dicas.get(morador_id, ""))
 	_dica_reinicio = "Sobre %s: %s" % [Morador.nome_de(morador_id), dica] if dica != "" else ""
 
@@ -89,6 +92,7 @@ func _on_conversa_terminou(morador_id: String, aprovado: bool) -> void:
 func _abrir_mesa() -> void:
 	jogador.pode_mover = false
 	maquinas.ativa = false
+	var tensao_antes := GameState.tensao_fase
 	var mesa: MesaAcordo = load(CENA_MESA).instantiate()
 	add_child(mesa)
 	var resultado: Dictionary = await mesa.montar()
@@ -97,7 +101,24 @@ func _abrir_mesa() -> void:
 	if resultado["aprovado"]:
 		fim.concluir()
 		return
-	_romper(str(resultado.get("dica", "")))
+	var dica := str(resultado.get("dica", ""))
+	if resultado.get("motivo", "") == "tensao":
+		_romper(dica)  # tensão no máximo: a fase volta do começo
+		return
+	if not MesaAcordo.existe_acordo(GameState.confianca_lado, tensao_antes, MesaAcordo.carregar_regras()):
+		_romper(dica)  # com essa confiança nenhum acordo passa: é preciso conversar de novo
+		return
+
+	# ponto de retorno: as conversas ficam valendo e a mesa volta como estava
+	GameState.tentativas[GameState.FASE_1979] += 1
+	_on_tensao_mudou(tensao_antes)
+	var mensagem := get_node_or_null("/root/Mensagem")
+	if mensagem:
+		await mensagem.mostrar([FALA_MESA_REFAZER], Morador.nome_de("professor"))
+		if dica != "":
+			await mensagem.eco([dica])
+	if is_instance_valid(jogador):
+		jogador.pode_mover = true
 
 
 ## [N3.R] A negociação rompe: tensão no máximo ou um lado saiu insatisfeito da mesa.
