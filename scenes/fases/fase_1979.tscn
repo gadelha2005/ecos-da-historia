@@ -660,7 +660,7 @@ position = Vector2(196, 112)
 prova_id = "1979_documento_posse"
 
 [node name="Prova_1979_laudo_lagoa" parent="Provas" instance=ExtResource("6_prova")]
-position = Vector2(36, 372)
+position = Vector2(100, 264)
 prova_id = "1979_laudo_lagoa"
 
 [node name="Prova_1979_planta_loteamento" parent="Provas" instance=ExtResource("6_prova")]

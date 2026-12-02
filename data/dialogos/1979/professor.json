@@ -7,8 +7,22 @@
 			"fala": "Que bom que você chegou! Sou o professor Augusto, de Direito, da universidade aqui ao lado.",
 			"opcoes": [
 				{
-					"texto": "O que está acontecendo?",
+					"texto": "O senhor parece preocupado. O que está acontecendo?",
 					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n2"
+				},
+				{
+					"texto": "O que está acontecendo aqui na mata?",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n2"
+				},
+				{
+					"texto": "Vi uma cerca nova na entrada. Que história é essa?",
+					"tipo": "fato",
 					"peso": 0,
 					"tensao": 0,
 					"destino": "n2"
@@ -20,7 +34,21 @@
 			"fala": "A comunidade vive nessa mata há gerações, e um loteamento comprou a área. Ergueram a cerca hoje cedo, e as máquinas já chegaram.",
 			"opcoes": [
 				{
-					"texto": "Como posso ajudar?",
+					"texto": "Deve ser difícil para quem vive aqui. Como posso ajudar?",
+					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n3"
+				},
+				{
+					"texto": "E o que eu posso fazer nessa disputa?",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n3"
+				},
+				{
+					"texto": "Então os dois lados precisam se ouvir. Por onde eu começo?",
 					"tipo": "empatia",
 					"peso": 0,
 					"tensao": 0,
@@ -33,7 +61,21 @@
 			"fala": "Ouça os dois lados, alternando: comece pela Dona Rita, na roça, e depois o engenheiro, na cerca. Mantenha a tensão baixa: se esquentar demais, a negociação rompe.",
 			"opcoes": [
 				{
-					"texto": "Vou ouvir todo mundo.",
+					"texto": "Vou ouvir todo mundo com calma.",
+					"tipo": "empatia",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n4"
+				},
+				{
+					"texto": "Entendi: primeiro a Dona Rita, depois o engenheiro.",
+					"tipo": "fato",
+					"peso": 0,
+					"tensao": 0,
+					"destino": "n4"
+				},
+				{
+					"texto": "Pode deixar, vou manter a conversa tranquila.",
 					"tipo": "empatia",
 					"peso": 0,
 					"tensao": 0,
