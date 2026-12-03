@@ -55,3 +55,5 @@ GDD, Narrativa e Storyboard ficam fora deste repositório, na pasta compartilhad
 - Use tipos sempre que possível (`var vida: int = 3`).
 - Um script por cena, com o mesmo nome (`player.tscn` e `player.gd`).
 - Textos do jogo (falas, nomes) ficam em `data/`, não dentro do código.
+
+# Gameplay: https://youtu.be/NlKd7T_RJ4E
